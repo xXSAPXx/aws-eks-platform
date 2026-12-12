@@ -79,14 +79,14 @@ jobs:
 
       # Credentials only from here on - i.e. only for images that passed.
       - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ secrets.AWS_BASE_IMAGE_CURATOR_ROLE_ARN }}
           aws-region: us-east-1
 
       - name: Log in to ECR
         id: ecr-login
-        uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
 
       # <image>-<run number>.<attempt>: the repo is IMMUTABLE, so a re-run
       # of a failed job needs a tag of its own (run_number alone would
